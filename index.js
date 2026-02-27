@@ -1,20 +1,18 @@
 import express from "express";
-import{WebSocketServer} from "ws";
+import { WebSocketServer } from "ws";
 
-const app=express();
-const port=8080;
+const app =express();
+const port = 8080;
 
 const server =app.listen(port,()=>{
-    console.log("server is listening............");
-});
+    console.log("server is listening.......");
+})
 
-const wss=new WebSocketServer({server});// we are running http server and websocket server in same port
-//const ws_s =new WebSocketServer({port: 3000});
+const wss = new WebSocketServer({server});
 
-wss.on("connection", (ws) => {
+wss.on("connection",(ws)=>{
     ws.on("message",(data)=>{
-        console.log("data from client %s: ",data);
-        ws.send("thanks buddy !");
+        console.log("data from client : ",data);
+        ws.send("thanks buddy!!");
     })
-
 })
